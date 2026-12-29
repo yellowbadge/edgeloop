@@ -1,0 +1,23 @@
+# Revised values for SYNTHETIC testing only. Founder-approved 2026-12-23 (D-09, synthetic scope only).
+# Not usable on real data: synthetic_only is true, and approved_by is left for the founder to set by
+# hand if they ever want this file treated as formally signed (the loader does not require it while
+# synthetic_only is true). See docs/DECISIONS.md D-09 and docs/RISK_POLICY_PROPOSAL.md.
+#
+# v1 (synthetic-test-v1.yaml) is kept unchanged alongside this file for reproducibility: nothing that
+# already ran under v1 is affected by this file's existence.
+id: synthetic-test-v2
+synthetic_only: true
+approved_by:
+target_position_pct: 8      # normal per-name allocation a strategy should aim for (informational)
+max_position_pct: 10        # hard ceiling the gate enforces; unchanged from v1
+max_sector_pct: 25
+max_gross_pct: 90            # tightened from v1's 95
+min_cash_pct: 10             # tightened from v1's 5, matching max_gross_pct
+max_adv_pct: 2               # unchanged from v1; order value against 20-session median traded value
+max_participation_pct: 10    # unchanged from v1; fill against the execution session's volume
+cost_buffer_pct: 1           # unchanged from v1; reserved on top of price for gaps and costs
+max_open_gap_pct: 8          # unchanged from v1; a buy is cancelled if the open is this far above the decision close
+max_daily_loss_pct: 2        # unchanged from v1; close NAV against previous close NAV => RISK_REVIEW
+max_drawdown_pct: 10         # unchanged from v1; close NAV against peak => HALTED
+order_valid_sessions: 3
+review_on_halted_holding: true

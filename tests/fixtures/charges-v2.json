@@ -1,0 +1,21 @@
+{
+  "version": "nse-delivery-charges-v2",
+  "accuracy": "unverified: computed by hand from published rates, not reconciled with a contract note",
+  "cases": [
+    {"name": "buy 1 lakh, 2025 schedule", "date": "2025-06-02", "side": "buy", "notional": 10000000,
+     "lines": {"brokerage": 0, "stt": 10000, "exchange": 297, "ipft": 10, "sebi": 10, "stamp": 1500, "dp": 0, "gst": 57}},
+    {"name": "sell 1 lakh, 2025 schedule", "date": "2025-06-02", "side": "sell", "notional": 10000000,
+     "lines": {"brokerage": 0, "stt": 10000, "exchange": 297, "ipft": 10, "sebi": 10, "stamp": 0, "dp": 0, "gst": 57}},
+    {"name": "buy 1 lakh, 2026 schedule", "date": "2026-06-01", "side": "buy", "notional": 10000000,
+     "lines": {"brokerage": 0, "stt": 10000, "exchange": 307, "ipft": 0, "sebi": 10, "stamp": 1500, "dp": 0, "gst": 57}},
+    {"name": "buy 10 lakh, 2026 schedule", "date": "2026-06-01", "side": "buy", "notional": 100000000,
+     "lines": {"brokerage": 0, "stt": 100000, "exchange": 3070, "ipft": 0, "sebi": 100, "stamp": 15000, "dp": 0, "gst": 571}},
+    {"name": "STT half rupee rounds up, stamp rounds to zero", "date": "2026-06-01", "side": "buy", "notional": 50000,
+     "lines": {"brokerage": 0, "stt": 100, "exchange": 2, "ipft": 0, "sebi": 0, "stamp": 0, "dp": 0, "gst": 0}},
+    {"name": "tiny sell", "date": "2026-06-01", "side": "sell", "notional": 33300,
+     "lines": {"brokerage": 0, "stt": 0, "exchange": 1, "ipft": 0, "sebi": 0, "stamp": 0, "dp": 0, "gst": 0}},
+    {"name": "sell with brokerage and DP charge", "date": "2026-06-01", "side": "sell", "notional": 10000000,
+     "brokerage_bps": 3, "dp_charge_paise": 1534,
+     "lines": {"brokerage": 3000, "stt": 10000, "exchange": 307, "ipft": 0, "sebi": 10, "stamp": 0, "dp": 1534, "gst": 873}}
+  ]
+}

@@ -1,0 +1,5 @@
+EdgeLoop
+
+The Apache License 2.0 in LICENSE is prepared for the EdgeLoop source in this repository only.
+It grants no rights over EdgeCore, over any third-party market data, or over third-party
+dependencies, which keep their own licences. See docs/DECISIONS.md (D-11).

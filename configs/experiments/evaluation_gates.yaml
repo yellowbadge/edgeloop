@@ -1,0 +1,36 @@
+# Promotion gates for champion-vs-challenger. Frozen (hashed) at registration.
+# Definitions, units and formulas: docs/EVALUATION_PROTOCOL.md.
+# PROVISIONAL design defaults (2026-12-23). approved_by stays empty until the founder approves the
+# protocol AND a risk policy, so the loader refuses to judge any real-data strategy.
+version: 1
+status: provisional
+approved_by:
+
+integrity:               # failure => REJECTED (not tunable)
+  max_leakage_findings: 0
+  max_risk_violations: 0
+  require_reproduction: true
+
+statistics:
+  method: paired_circular_block_bootstrap
+  observation: daily net return difference, challenger minus champion, aligned sessions
+  block_length_sessions: 5
+  sensitivity_block_lengths: [10, 20]
+  resamples: 10000
+  multiple_testing: holm
+  max_trials_per_generation: 20
+
+evidence:                # not met => INCONCLUSIVE
+  min_oos_years: 3
+  min_matured_decisions: 150          # distinct weekly decision dates, never stock-level rows
+guardrails:              # breached => REJECTED
+  max_drawdown_worsening_pp: 2.0
+  max_turnover_ratio: 1.00            # challenger / champion
+  min_stressed_excess_return_pct: 0.0 # annualised, at the stress slippage below
+improvement:             # not established => INCONCLUSIVE
+  one_sided_confidence: 0.95
+  materiality_margin_pct: 0.0
+  min_point_estimate_pct: 2.0
+
+stress:
+  slippage_bps_per_side: 15           # replaces the 5 bps base on every buy and every sell

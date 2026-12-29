@@ -1,0 +1,17 @@
+# PROPOSAL for human approval. The loader refuses it while approved_by is empty.
+# Reasons and alternatives: docs/RISK_POLICY_PROPOSAL.md.
+id: paper-v1
+synthetic_only: false
+approved_by:
+max_position_pct: 8
+max_sector_pct: 25
+max_gross_pct: 90
+min_cash_pct: 10
+max_adv_pct: 1
+max_participation_pct: 5
+cost_buffer_pct: 1
+max_open_gap_pct: 5
+max_daily_loss_pct: 2
+max_drawdown_pct: 10
+order_valid_sessions: 3
+review_on_halted_holding: true

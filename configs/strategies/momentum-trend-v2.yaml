@@ -1,0 +1,18 @@
+# Research defaults for synthetic testing. Not recommendations.
+# v2: target_weight lowered to 8%, paired with configs/risk/synthetic-test-v2.yaml's
+# target_position_pct=8 / max_position_pct=10. Under v1 (target 10%, cap 10%) every new entry was
+# clipped by the gate on day one (see docs/RISK_POLICY_PROPOSAL.md); this version targets below the
+# cap so the gate is a backstop against drift, not something the strategy relies on for sizing.
+# v1 (momentum-trend-v1.yaml) is kept unchanged for reproducibility.
+id: momentum-trend-v2
+max_names: 10
+hold_rank: 20
+target_weight: 0.08
+max_vol: 0.60
+cash_buffer: 0.01
+rebalance_band: 0.01
+eligibility:
+  min_history: 252
+  min_price_paise: 2000
+  min_adv20_paise: 5000000000   # INR 5 crore
+  max_move: 0.35

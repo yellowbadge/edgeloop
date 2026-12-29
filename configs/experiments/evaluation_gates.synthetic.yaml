@@ -1,0 +1,5 @@
+# TEST FIXTURE ONLY. Exercises each gate. Refused for any non-synthetic data.
+synthetic_only: true
+evidence: {min_oos_years: 1.0, min_matured_decisions: 20}
+guardrails: {max_drawdown_worsening_pp: 1.0, max_turnover_ratio: 1.0, min_stressed_excess_return_pct: 0.0}
+improvement: {one_sided_confidence: 0.95, materiality_margin_pct: 0.0, min_point_estimate_pct: 2.0}

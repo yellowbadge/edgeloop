@@ -1,0 +1,13 @@
+# Research defaults for synthetic testing. Not recommendations.
+id: momentum-trend-v1
+max_names: 10
+hold_rank: 20
+target_weight: 0.10
+max_vol: 0.60
+cash_buffer: 0.01
+rebalance_band: 0.01
+eligibility:
+  min_history: 252
+  min_price_paise: 2000
+  min_adv20_paise: 5000000000   # INR 5 crore
+  max_move: 0.35
